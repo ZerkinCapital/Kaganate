@@ -54,11 +54,11 @@ a{color:inherit}
 .button:hover{background:#8e2923}
 .quiet-link{color:var(--slate);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 .ridge{position:absolute;left:0;right:0;bottom:0;height:50%;z-index:1}
-.ridge svg{width:100%;height:100%;display:block}
+.ridge svg{width:100%;height:100%;display:block;overflow:visible}
 .ridge path{stroke:var(--slate);stroke-width:1;vector-effect:non-scaling-stroke}
 ::selection{background:var(--frost);color:var(--slate)}
 .night{position:relative;height:clamp(120px,14vw,190px);margin-bottom:clamp(40px,6vw,80px)}
-.night svg{position:absolute;inset:0;width:100%;height:100%}
+.night svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .night path{stroke:var(--frost);stroke-width:1;vector-effect:non-scaling-stroke;fill:var(--slate)}
 footer.contact{padding-top:clamp(30px,4vw,60px)}
 .peak-note{position:absolute;z-index:2;font-size:.82rem;color:var(--slate-soft);white-space:nowrap}
@@ -160,7 +160,6 @@ footer.contact{padding-top:clamp(30px,4vw,60px)}
 
 /* dynamic layer */
 .snow{position:absolute;inset:0;z-index:1;pointer-events:none}
-.ridge path,.ridge circle{will-change:transform}
 .zone-hit{cursor:pointer}
 .zone-hl{fill:none;stroke:var(--aport);stroke-width:2.5;opacity:0;transition:opacity .35s ease}
 .zone-hl.on{opacity:1}
@@ -496,7 +495,7 @@ footer.contact{padding-top:clamp(30px,4vw,60px)}
   <div class="frame">
     <h2 data-i18n="ct_t">Need cold space in Almaty?</h2>
     <p data-i18n="ct_p">Tell us how much space you need, at what temperature, and from when. We reply in writing with availability and terms.</p>
-    <div class="mail-row"><a class="mail" href="mailto:inquiries@zerkincapital.com?subject=Kaganate%20cold%20storage">inquiries@zerkincapital.com</a><button type="button" class="copy" id="copyMail" data-i18n="cp">Copy address</button></div>
+    <div class="mail-row"><a class="mail" href="mailto:leasing@kaganate.com?subject=Kaganate%20cold%20storage">leasing@kaganate.com</a><button type="button" class="copy" id="copyMail" data-i18n="cp">Copy address</button></div>
     <div class="legal">
       <div data-i18n-html="lg1">Kaganate is a Zerkin Capital company.<br>Zerkin Capital Limited, company no. 17356581<br>71–75 Shelton Street, London WC2H 9JQ</div>
       <div><a href="https://zerkincapital.com">zerkincapital.com</a><br>© <span id="yr"></span> Kaganate</div>
@@ -699,7 +698,7 @@ setTimeout(()=>document.querySelector(".hero h1").classList.remove("rise"),2600)
   (function(){
     const b=document.getElementById("copyMail");if(!b)return;
     b.addEventListener("click",async()=>{
-      try{await navigator.clipboard.writeText("inquiries@zerkincapital.com")}catch(e){return}
+      try{await navigator.clipboard.writeText("leasing@kaganate.com")}catch(e){return}
       const lang=document.documentElement.lang,done={ru:"Скопировано",kk:"Көшірілді",en:"Copied"}[lang]||"Copied";
       const prev=b.textContent;b.textContent=done;setTimeout(()=>{b.textContent=({ru:RU.cp,kk:KK.cp}[lang])||"Copy address"},1800);
     });
@@ -812,27 +811,8 @@ setTimeout(()=>document.querySelector(".hero h1").classList.remove("rise"),2600)
     addEventListener("scroll",()=>{if(!raf){target=current=scrollY}},{passive:true});
   })();
 
-  // mountain depth: scroll + pointer parallax
-  const layers=[...document.querySelectorAll("#ridge path")];
-  const sun=[...document.querySelectorAll("#ridge circle")];
-  let mx=0,my=0,tx=0,ty=0,inView=true,ticking=false;
-  function frame(){
-    tx+=(mx-tx)*.06;ty+=(my-ty)*.06;
-    const sy=Math.min(scrollY,hero.offsetHeight);
-    const n=layers.length;
-    layers.forEach((p,i)=>{
-      const d=i/(n-1);            // 0 = far, 1 = near
-      p.style.transform=`translate(${(tx*(4+d*22)).toFixed(2)}px,${(-sy*(0.18-d*0.16)+ty*(2+d*6)).toFixed(2)}px)`;
-    });
-    sun.forEach(c=>c.style.transform=`translate(${(tx*2).toFixed(2)}px,${(-sy*0.28).toFixed(2)}px)`);
-    if(Math.abs(mx-tx)>.001||Math.abs(my-ty)>.001){requestAnimationFrame(frame)}else{ticking=false}
-  }
-  function kick(){if(!ticking&&inView){ticking=true;requestAnimationFrame(frame)}}
-  addEventListener("scroll",kick,{passive:true});
-  hero.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;kick()});
-  hero.addEventListener("pointerleave",()=>{mx=0;my=0;kick()});
-
   // light snowfall over the hero
+  let inView=true;
   const cv=document.getElementById("snow"),cx=cv.getContext("2d");
   let W=0,H=0,flakes=[],run=true;
   function size(){const dpr=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+"px";cv.style.height=H+"px";cx.setTransform(dpr,0,0,dpr,0,0);
