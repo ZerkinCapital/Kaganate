@@ -6,6 +6,24 @@
 <title>Kaganate — холодильные склады у подножия Алатау</title>
 <meta name="claude:search" content="A one-page website for Kaganate, a cold-storage warehouse developer in Almaty, Kazakhstan. Visitors read about the planned frozen and chilled warehouse, scroll through a temperature scene, explore an interactive building cross-section and find contact details. It has a line-drawn mountain hero, snowfall and Russian, Kazakh and English versions, like a modern real-estate developer landing page.">
 <meta name="description" content="Kaganate builds temperature-controlled warehouses in Almaty and Central Asia and leases them long-term to food, pharma and retail companies. A Zerkin Capital company.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#eef2f1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kaganate">
+<meta property="og:url" content="https://kaganate.com/">
+<meta property="og:title" content="Kaganate — холодильные склады у подножия Алатау">
+<meta property="og:description" content="Строим склады с контролируемой температурой в Алматы и сдаём их в долгосрочную аренду компаниям в сфере продуктов питания, фармацевтики и ритейла.">
+<meta property="og:image" content="https://kaganate.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="kk_KZ">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kaganate.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Montserrat:wght@500;600&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
@@ -35,8 +53,9 @@ a{color:inherit}
 
 /* ---------- header ---------- */
 .top{position:absolute;inset:0 0 auto;z-index:5}
-.top .frame{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding-top:28px}
-.mark{font:500 1.15rem/1 var(--display);letter-spacing:-.01em;text-decoration:none}
+.top .frame{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:28px}
+.mark svg{flex:none;border-radius:6px}
+.mark{font:500 1.15rem/1 var(--display);letter-spacing:-.01em;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
 .menu{display:flex;gap:28px;align-items:baseline;font-size:.95rem}
 .menu a{text-decoration:none;color:var(--slate-soft)}
 .menu a:hover{color:var(--slate)}
@@ -275,7 +294,7 @@ html[lang="kk"] .hero h1{font-size:clamp(2.3rem,5.4vw,4.9rem);letter-spacing:-.0
 <div class="heatline" id="heatline" aria-hidden="true"></div>
 <header class="top">
   <div class="frame">
-    <a class="mark" href="#">Kaganate</a>
+    <a class="mark" href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#a8322b"/><g><defs><clipPath id="hm"><polygon points="6,50.5 26,10.5 36,25 41.5,27 58,50.5"/></clipPath></defs><polygon points="6,50.5 26,10.5 36,25 41.5,27 58,50.5" fill="#ffffff"/><g clip-path="url(#hm)" fill="none" stroke="#a8322b" stroke-width="3.4"><path d="M-6,87.0 L26,23.0 L36,37.5 L41.5,39.5 L72,89.0"/><path d="M-6,97.0 L26,33.0 L36,47.5 L41.5,49.5 L72,99.0"/></g></g></svg><span>Kaganate</span></a>
     <nav class="menu" aria-label="Main" data-i18n-aria="ar_nav">
       <a href="#building" data-i18n="nav1">The building</a>
       <a href="#tenants" data-i18n="nav2">Who it's for</a>
