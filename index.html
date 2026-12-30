@@ -320,7 +320,20 @@ html[lang="kk"] .hero h1{font-size:clamp(2.3rem,5.4vw,4.9rem);letter-spacing:-.0
 @media (prefers-reduced-motion:reduce){.sent path{animation:none}}
 .contact .or{margin-top:64px;font-size:1rem}
 .or+.mail-row{margin-top:14px}
-@media (max-width:640px){.ask{grid-template-columns:1fr}.top .frame{gap:14px}}
+@media (max-width:640px){.ask{grid-template-columns:1fr}}
+/* small screens: languages next to the logo, page links in their own row below */
+@media (max-width:900px){
+  .top .frame{display:block;position:relative;padding-top:24px}
+  .menu{display:flex;justify-content:space-between;gap:14px;margin-top:14px;border-top:1px solid var(--rule)}
+  .menu a{display:block;padding:14px 0;color:var(--slate);font-size:.98rem;white-space:nowrap}
+  .langs{position:absolute;right:var(--gutter);top:24px;height:26px;align-items:center;border-left:0;padding-left:0}
+  .langs button{padding:6px 0}
+  .hero-copy{padding-top:clamp(158px,21vh,200px)}
+}
+.langs i{font-style:normal}
+@media (max-width:520px){.langs i{display:none}.langs{gap:16px}}
+@media (max-width:380px){.menu{gap:10px}.menu a{font-size:.88rem}}
+@media (max-width:440px){:lang(kk) .menu{gap:8px}:lang(kk) .menu a{font-size:clamp(.72rem,3.5vw,.95rem)}}
 </style>
 </head>
 <body>
@@ -335,9 +348,9 @@ html[lang="kk"] .hero h1{font-size:clamp(2.3rem,5.4vw,4.9rem);letter-spacing:-.0
       <a href="#leasing" data-i18n="nav3">Leasing</a>
       <a href="#contact" data-i18n="nav4">Contact</a>
       <span class="langs">
-        <button type="button" data-lang="ru" aria-pressed="true">Русский</button>
-        <button type="button" data-lang="kk" aria-pressed="false">Қазақша</button>
-        <button type="button" data-lang="en" aria-pressed="false">English</button>
+        <button type="button" data-lang="ru" aria-pressed="true" aria-label="Русский">Рус<i>ский</i></button>
+        <button type="button" data-lang="kk" aria-pressed="false" aria-label="Қазақша">Қаз<i>ақша</i></button>
+        <button type="button" data-lang="en" aria-pressed="false" aria-label="English">Eng<i>lish</i></button>
       </span>
     </nav>
   </div>
