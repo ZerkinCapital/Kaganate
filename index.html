@@ -287,6 +287,29 @@ html[lang="kk"] .hero h1{font-size:clamp(2.3rem,5.4vw,4.9rem);letter-spacing:-.0
 .copy:focus-visible{outline:2px solid var(--aport);outline-offset:4px}
 @media (max-width:640px){.tenant-list li{grid-template-columns:1fr}.strip{max-width:180px}}
 @media (prefers-reduced-motion:reduce){.air path{animation:none}#truck{transform:none;transition:none}}
+/* storage request form */
+.ask{display:grid;grid-template-columns:1fr 1fr;gap:26px 28px;max-width:860px;margin-top:56px}
+.ask .full{grid-column:1/-1}
+.ask label{display:block;font-size:.95rem;color:var(--frost);margin-bottom:8px}
+.ask input:not([type=checkbox]),.ask select,.ask textarea{width:100%;font:inherit;font-size:1.05rem;color:var(--glacier);background:rgba(238,242,241,.06);border:1px solid rgba(167,195,204,.45);border-radius:3px;padding:13px 14px;min-height:52px}
+.ask select{appearance:none;-webkit-appearance:none;padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' fill='none' stroke='%23a7c3cc' stroke-width='1.5'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.ask select option{color:#26363e;background:#fff}
+.ask textarea{min-height:104px;resize:vertical;display:block}
+.ask input:focus,.ask select:focus,.ask textarea:focus{outline:2px solid var(--frost);outline-offset:1px}
+.ask [aria-invalid=true]{border-color:#f0a79f;box-shadow:0 0 0 1px #f0a79f}
+.ask .agree{display:flex;gap:12px;align-items:flex-start;color:var(--glacier);margin:0;cursor:pointer}
+.ask .agree input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--aport)}
+.ask .button{border:0;font:500 1.05rem/1.3 var(--body);cursor:pointer;justify-self:start}
+.ask .button[disabled]{opacity:.6;cursor:default}
+.ask .trap{position:absolute;left:-9999px}
+.contact .ask-msg{margin:0;max-width:none;font-size:1.05rem;color:var(--glacier);min-height:1.6em}
+.contact .ask-msg.bad{color:#f6bcb5}
+.ask details{font-size:.95rem;color:var(--frost)}
+.ask summary{cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.contact .ask details p{font-size:.95rem;margin-top:12px;max-width:70ch}
+.contact .or{margin-top:64px;font-size:1rem}
+.or+.mail-row{margin-top:14px}
+@media (max-width:640px){.ask{grid-template-columns:1fr}.top .frame{gap:14px}}
 </style>
 </head>
 <body>
@@ -524,6 +547,22 @@ html[lang="kk"] .hero h1{font-size:clamp(2.3rem,5.4vw,4.9rem);letter-spacing:-.0
   <div class="frame">
     <h2 data-i18n="ct_t">Need cold space in Almaty?</h2>
     <p data-i18n="ct_p">Tell us how much space you need, at what temperature, and from when. We reply in writing with availability and terms.</p>
+    <form class="ask" id="ask" novalidate>
+      <div><label for="aCo" data-i18n="f_co">Company</label><input id="aCo" name="company" type="text" autocomplete="organization" required></div>
+      <div><label for="aNm" data-i18n="f_nm">Your name</label><input id="aNm" name="name" type="text" autocomplete="name" required></div>
+      <div><label for="aEm" data-i18n="f_em">Work email</label><input id="aEm" name="email" type="email" autocomplete="email" required></div>
+      <div><label for="aPh" data-i18n="f_ph">Phone or WhatsApp</label><input id="aPh" name="phone" type="tel" autocomplete="tel" required></div>
+      <div><label for="aSt" data-i18n="f_st">What storage do you need?</label><select id="aSt" name="storage" required><option value="" data-i18n="f_ch">Please choose</option><option value="Frozen, -25 C" data-i18n="f_o1">Frozen, −25 °C</option><option value="Chilled, +2 to +8 C" data-i18n="f_o2">Chilled, +2 to +8 °C</option><option value="Frozen and chilled" data-i18n="f_o3">Both</option><option value="Dry storage" data-i18n="f_o4">Dry storage</option><option value="Not sure yet" data-i18n="f_o5">Not sure yet</option></select></div>
+      <div><label for="aSz" data-i18n="f_sz">How much space? (m² or pallets)</label><input id="aSz" name="space" type="text" required></div>
+      <div><label for="aDt" data-i18n="f_dt">From when?</label><select id="aDt" name="start" required><option value="" data-i18n="f_ch">Please choose</option><option value="As soon as possible" data-i18n="f_d1">As soon as possible</option><option value="2027">2027</option><option value="2028">2028</option><option value="Later" data-i18n="f_d2">Later</option></select></div>
+      <div class="full"><label for="aMs" data-i18n="f_ms">Anything else? (optional)</label><textarea id="aMs" name="message" rows="3"></textarea></div>
+      <label class="agree full"><input type="checkbox" name="consent" value="yes" required><span data-i18n="f_ok">I agree that Zerkin Capital Limited may use these details to answer my request.</span></label>
+      <details class="full"><summary data-i18n="f_pt">How we use your details</summary><p data-i18n="f_pp">Your details are used only to answer your request. The company responsible is Zerkin Capital Limited, London. The form is processed for us by Formspree (USA). We keep your details until you withdraw your consent, at the latest 24 months after our last contact. You can ask to see, correct or delete them at any time: leasing@kaganate.com.</p></details>
+      <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="button" type="submit" data-i18n="f_go">Send request</button>
+      <p class="ask-msg full" id="askMsg" role="status" aria-live="polite"></p>
+    </form>
+    <p class="or" data-i18n="f_or">Or write to us:</p>
     <div class="mail-row"><a class="mail" href="mailto:leasing@kaganate.com?subject=Kaganate%20cold%20storage">leasing@kaganate.com</a><button type="button" class="copy" id="copyMail" data-i18n="cp">Copy address</button></div>
     <div class="legal">
       <div data-i18n-html="lg1">Kaganate is a Zerkin Capital company.<br>Zerkin Capital Limited, company no. 17356581<br>71–75 Shelton Street, London WC2H 9JQ</div>
@@ -638,6 +677,10 @@ p1:"Расскажите, что вам нужно",p1p:"Объёмы, темп�
 p2:"Подпишите письмо о намерениях",p2p:"Необязывающее письмо закрепляет за вами площади и задаёт параметры проекта.",
 p3:"Мы проектируем и строим",p3p:"Мы финансируем и строим здание по вашей спецификации.",
 p4:"Начинайте работу",p4p:"Вы работаете по долгосрочному договору аренды. Мы владеем зданием и обслуживаем его.",
+f_co:"Компания",f_nm:"Ваше имя",f_em:"Рабочий e-mail",f_ph:"Телефон или WhatsApp",f_st:"Какое хранение вам нужно?",f_ch:"Выберите",f_o1:"Заморозка, −25 °C",f_o2:"Охлаждение, +2…+8 °C",f_o3:"Оба режима",f_o4:"Сухой склад",f_o5:"Пока не знаю",f_sz:"Сколько места? (м² или паллеты)",f_dt:"С какого времени?",f_d1:"Как можно скорее",f_d2:"Позже",f_ms:"Дополнительно (необязательно)",
+f_ok:"Я согласен(на), что Zerkin Capital Limited использует эти данные для ответа на мой запрос.",f_pt:"Как мы используем ваши данные",
+f_pp:"Мы используем ваши данные только для ответа на запрос. Ответственная компания — Zerkin Capital Limited, Лондон. Форму для нас обрабатывает сервис Formspree (США). Мы храним данные до отзыва вашего согласия, но не дольше 24 месяцев после последнего контакта. Вы можете в любое время запросить, исправить или удалить их: leasing@kaganate.com.",
+f_go:"Отправить запрос",f_or:"Или напишите нам:",
 ct_t:"Нужны холодильные площади в Алматы?",
 ct_p:"Сообщите, сколько площади вам нужно, при какой температуре и с какой даты. Мы ответим письменно с информацией о наличии и условиях.",
 lg1:"Kaganate — компания группы Zerkin Capital.<br>Zerkin Capital Limited, компания № 17356581<br>71–75 Shelton Street, London WC2H 9JQ"
@@ -675,6 +718,10 @@ p1:"Не қажет екенін айтыңыз",p1p:"Көлем, темпера
 p2:"Ниет хатына қол қойыңыз",p2p:"Міндеттемесіз хат алаңды брондап, жобаны айқындайды.",
 p3:"Біз жобалап, саламыз",p3p:"Ғимаратты сіздің талаптарыңызға сай қаржыландырып, саламыз.",
 p4:"Жұмысты бастаңыз",p4p:"Сіз ұзақ мерзімді жалдау бойынша жұмыс істейсіз. Ғимаратқа біз иелік етіп, қызмет көрсетеміз.",
+f_co:"Компания",f_nm:"Атыңыз",f_em:"Жұмыс e-mail мекенжайы",f_ph:"Телефон немесе WhatsApp",f_st:"Қандай сақтау қажет?",f_ch:"Таңдаңыз",f_o1:"Мұздату, −25 °C",f_o2:"Салқындату, +2…+8 °C",f_o3:"Екеуі де",f_o4:"Құрғақ қойма",f_o5:"Әзірге білмеймін",f_sz:"Қанша орын? (м² немесе паллет)",f_dt:"Қай уақыттан бастап?",f_d1:"Мүмкіндігінше тезірек",f_d2:"Кейінірек",f_ms:"Қосымша ақпарат (міндетті емес)",
+f_ok:"Zerkin Capital Limited компаниясының осы деректерді сұрауыма жауап беру үшін пайдалануына келісемін.",f_pt:"Деректеріңізді қалай пайдаланамыз",
+f_pp:"Деректеріңізді тек сұрауыңызға жауап беру үшін пайдаланамыз. Жауапты компания — Zerkin Capital Limited, Лондон. Нысанды біз үшін Formspree (АҚШ) қызметі өңдейді. Деректерді келісіміңізді қайтарып алғанға дейін, бірақ соңғы байланыстан кейін 24 айдан асырмай сақтаймыз. Оларды кез келген уақытта сұратуға, түзетуге немесе жоюға болады: leasing@kaganate.com.",
+f_go:"Сұрау жіберу",f_or:"Немесе бізге жазыңыз:",
 ct_t:"Алматыда тоңазытқыш алаң керек пе?",
 ct_p:"Қанша алаң, қандай температурада және қай күннен бастап қажет екенін жазыңыз. Біз бос алаңдар мен шарттар туралы жазбаша жауап береміз.",
 lg1:"Kaganate — Zerkin Capital тобының компаниясы.<br>Zerkin Capital Limited, компания № 17356581<br>71–75 Shelton Street, London WC2H 9JQ"
@@ -869,6 +916,47 @@ setTimeout(()=>document.querySelector(".hero h1").classList.remove("rise"),2600)
   new IntersectionObserver(es=>{inView=es[0].isIntersecting;const was=run;run=inView&&!document.hidden;if(run&&!was)requestAnimationFrame(snow)}).observe(hero);
   document.addEventListener("visibilitychange",()=>{const was=run;run=inView&&!document.hidden;if(run&&!was)requestAnimationFrame(snow)});
   requestAnimationFrame(snow);
+})();
+/* ---------- storage request form ----------
+   Put the Formspree address between the quotes, e.g. "https://formspree.io/f/abcdwxyz".
+   While it is empty, the form opens the visitor's email program with everything filled in. */
+const FORM_ENDPOINT="https://formspree.io/f/meakdjak";
+(function(){
+  const f=document.getElementById("ask"),m=document.getElementById("askMsg");if(!f)return;
+  const btn=f.querySelector("button[type=submit]");
+  const T={
+    en:{bad:"Please fill in all fields and check your email address.",ok:"Thank you. We have your request and will reply by email.",wait:"Sending…",fail:"That didn't work. Please write to leasing@kaganate.com.",mail:"Your email program should open now. If it doesn't, write to leasing@kaganate.com.",agree:"Please tick the box so that we can answer you."},
+    ru:{bad:"Заполните все поля и проверьте адрес e-mail.",ok:"Спасибо. Мы получили ваш запрос и ответим по e-mail.",wait:"Отправляем…",fail:"Не удалось отправить. Напишите нам: leasing@kaganate.com.",mail:"Сейчас должна открыться ваша почтовая программа. Если нет, напишите на leasing@kaganate.com.",agree:"Поставьте отметку о согласии, чтобы мы могли вам ответить."},
+    kk:{bad:"Барлық жолды толтырып, e-mail мекенжайын тексеріңіз.",ok:"Рақмет. Сұрауыңызды алдық, e-mail арқылы жауап береміз.",wait:"Жіберілуде…",fail:"Жіберілмеді. Бізге жазыңыз: leasing@kaganate.com.",mail:"Қазір пошта бағдарламаңыз ашылуы керек. Ашылмаса, leasing@kaganate.com мекенжайына жазыңыз.",agree:"Жауап бере алуымыз үшін келісім белгісін қойыңыз."}
+  };
+  let last=null;
+  function say(k,bad){last=[k,bad];m.textContent=k?(T[document.documentElement.lang]||T.en)[k]:"";m.classList.toggle("bad",!!bad)}
+  document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>{if(last)say(last[0],last[1])}));
+  const need=["company","name","email","phone","storage","space","start"];
+  const el=n=>f.elements.namedItem(n);
+  function good(n){const e=el(n);return e.value.trim()!==""&&e.checkValidity()}
+  need.forEach(n=>["input","change"].forEach(t=>el(n).addEventListener(t,()=>{if(good(n))el(n).removeAttribute("aria-invalid")})));
+  f.addEventListener("submit",async ev=>{
+    ev.preventDefault();
+    const wrong=need.filter(n=>!good(n));
+    need.forEach(n=>wrong.includes(n)?el(n).setAttribute("aria-invalid","true"):el(n).removeAttribute("aria-invalid"));
+    if(wrong.length){say("bad",true);el(wrong[0]).focus();return}
+    if(!el("consent").checked){say("agree",true);el("consent").focus();return}
+    const d={};need.concat("message").forEach(n=>d[n]=el(n).value.trim());
+    const subject="Kaganate storage request: "+d.company;
+    if(!FORM_ENDPOINT){
+      const body=[["Company",d.company],["Name",d.name],["Email",d.email],["Phone",d.phone],["Storage",d.storage],["Space",d.space],["From",d.start],["Message",d.message]].map(x=>x[0]+": "+x[1]).join("\r\n");
+      say("mail",false);
+      location.href="mailto:leasing@kaganate.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+      return;
+    }
+    say("wait",false);btn.disabled=true;
+    try{
+      const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({...d,consent:"yes",language:document.documentElement.lang,_subject:subject,_gotcha:el("_gotcha").value})});
+      if(r.ok){f.reset();say("ok",false)}else say("fail",true);
+    }catch(e){say("fail",true)}
+    btn.disabled=false;
+  });
 })();
 document.getElementById("yr").textContent=new Date().getFullYear();
 </script>
