@@ -307,6 +307,17 @@ html[lang="kk"] .hero h1{font-size:clamp(2.3rem,5.4vw,4.9rem);letter-spacing:-.0
 .ask details{font-size:.95rem;color:var(--frost)}
 .ask summary{cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .contact .ask details p{font-size:.95rem;margin-top:12px;max-width:70ch}
+.ask[hidden]{display:none}
+.sent{max-width:860px;margin-top:56px;padding:clamp(28px,4vw,48px);background:var(--glacier);color:var(--slate);border-radius:3px;outline:none}
+.sent svg{display:block;width:56px;height:56px;margin-bottom:22px}
+.sent circle,.sent path{fill:none;stroke:var(--aport);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.sent path{stroke-dasharray:32;animation:tick .5s .15s ease-out both}
+@keyframes tick{from{stroke-dashoffset:32}to{stroke-dashoffset:0}}
+.sent h3{font:500 clamp(1.4rem,2.6vw,2.1rem)/1.2 var(--display);letter-spacing:-.025em}
+.contact .sent p{color:var(--slate);margin-top:14px;font-size:1.1rem;max-width:52ch;overflow-wrap:anywhere}
+.sent button{all:unset;cursor:pointer;margin-top:26px;color:var(--slate);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.sent button:focus-visible{outline:2px solid var(--aport);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.sent path{animation:none}}
 .contact .or{margin-top:64px;font-size:1rem}
 .or+.mail-row{margin-top:14px}
 @media (max-width:640px){.ask{grid-template-columns:1fr}.top .frame{gap:14px}}
@@ -562,6 +573,12 @@ html[lang="kk"] .hero h1{font-size:clamp(2.3rem,5.4vw,4.9rem);letter-spacing:-.0
       <button class="button" type="submit" data-i18n="f_go">Send request</button>
       <p class="ask-msg full" id="askMsg" role="status" aria-live="polite"></p>
     </form>
+    <div class="sent" id="askSent" role="status" tabindex="-1" hidden>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14.5 24.5l6.5 6.5 13-14"/></svg>
+      <h3 data-i18n="f_s1">Thank you. We have received your request.</h3>
+      <p><span data-i18n="f_s2">We will get back to you by email:</span> <b id="askTo"></b></p>
+      <button type="button" id="askAgain" data-i18n="f_s3">Send another request</button>
+    </div>
     <p class="or" data-i18n="f_or">Or write to us:</p>
     <div class="mail-row"><a class="mail" href="mailto:leasing@kaganate.com?subject=Kaganate%20cold%20storage">leasing@kaganate.com</a><button type="button" class="copy" id="copyMail" data-i18n="cp">Copy address</button></div>
     <div class="legal">
@@ -680,7 +697,7 @@ p4:"Начинайте работу",p4p:"Вы работаете по долг�
 f_co:"Компания",f_nm:"Ваше имя",f_em:"Рабочий e-mail",f_ph:"Телефон или WhatsApp",f_st:"Какое хранение вам нужно?",f_ch:"Выберите",f_o1:"Заморозка, −25 °C",f_o2:"Охлаждение, +2…+8 °C",f_o3:"Оба режима",f_o4:"Сухой склад",f_o5:"Пока не знаю",f_sz:"Сколько места? (м² или паллеты)",f_dt:"С какого времени?",f_d1:"Как можно скорее",f_d2:"Позже",f_ms:"Дополнительно (необязательно)",
 f_ok:"Я согласен(на), что Zerkin Capital Limited использует эти данные для ответа на мой запрос.",f_pt:"Как мы используем ваши данные",
 f_pp:"Мы используем ваши данные только для ответа на запрос. Ответственная компания — Zerkin Capital Limited, Лондон. Форму для нас обрабатывает сервис Formspree (США). Мы храним данные до отзыва вашего согласия, но не дольше 24 месяцев после последнего контакта. Вы можете в любое время запросить, исправить или удалить их: leasing@kaganate.com.",
-f_go:"Отправить запрос",f_or:"Или напишите нам:",
+f_go:"Отправить запрос",f_s1:"Спасибо. Мы получили ваш запрос.",f_s2:"Мы ответим вам по e-mail:",f_s3:"Отправить ещё один запрос",f_or:"Или напишите нам:",
 ct_t:"Нужны холодильные площади в Алматы?",
 ct_p:"Сообщите, сколько площади вам нужно, при какой температуре и с какой даты. Мы ответим письменно с информацией о наличии и условиях.",
 lg1:"Kaganate — компания группы Zerkin Capital.<br>Zerkin Capital Limited, компания № 17356581<br>71–75 Shelton Street, London WC2H 9JQ"
@@ -721,7 +738,7 @@ p4:"Жұмысты бастаңыз",p4p:"Сіз ұзақ мерзімді жа�
 f_co:"Компания",f_nm:"Атыңыз",f_em:"Жұмыс e-mail мекенжайы",f_ph:"Телефон немесе WhatsApp",f_st:"Қандай сақтау қажет?",f_ch:"Таңдаңыз",f_o1:"Мұздату, −25 °C",f_o2:"Салқындату, +2…+8 °C",f_o3:"Екеуі де",f_o4:"Құрғақ қойма",f_o5:"Әзірге білмеймін",f_sz:"Қанша орын? (м² немесе паллет)",f_dt:"Қай уақыттан бастап?",f_d1:"Мүмкіндігінше тезірек",f_d2:"Кейінірек",f_ms:"Қосымша ақпарат (міндетті емес)",
 f_ok:"Zerkin Capital Limited компаниясының осы деректерді сұрауыма жауап беру үшін пайдалануына келісемін.",f_pt:"Деректеріңізді қалай пайдаланамыз",
 f_pp:"Деректеріңізді тек сұрауыңызға жауап беру үшін пайдаланамыз. Жауапты компания — Zerkin Capital Limited, Лондон. Нысанды біз үшін Formspree (АҚШ) қызметі өңдейді. Деректерді келісіміңізді қайтарып алғанға дейін, бірақ соңғы байланыстан кейін 24 айдан асырмай сақтаймыз. Оларды кез келген уақытта сұратуға, түзетуге немесе жоюға болады: leasing@kaganate.com.",
-f_go:"Сұрау жіберу",f_or:"Немесе бізге жазыңыз:",
+f_go:"Сұрау жіберу",f_s1:"Рақмет. Сұрауыңызды алдық.",f_s2:"Сізге e-mail арқылы жауап береміз:",f_s3:"Тағы бір сұрау жіберу",f_or:"Немесе бізге жазыңыз:",
 ct_t:"Алматыда тоңазытқыш алаң керек пе?",
 ct_p:"Қанша алаң, қандай температурада және қай күннен бастап қажет екенін жазыңыз. Біз бос алаңдар мен шарттар туралы жазбаша жауап береміз.",
 lg1:"Kaganate — Zerkin Capital тобының компаниясы.<br>Zerkin Capital Limited, компания № 17356581<br>71–75 Shelton Street, London WC2H 9JQ"
@@ -925,13 +942,20 @@ const FORM_ENDPOINT="https://formspree.io/f/meakdjak";
   const f=document.getElementById("ask"),m=document.getElementById("askMsg");if(!f)return;
   const btn=f.querySelector("button[type=submit]");
   const T={
-    en:{bad:"Please fill in all fields and check your email address.",ok:"Thank you. We have your request and will reply by email.",wait:"Sending…",fail:"That didn't work. Please write to leasing@kaganate.com.",mail:"Your email program should open now. If it doesn't, write to leasing@kaganate.com.",agree:"Please tick the box so that we can answer you."},
-    ru:{bad:"Заполните все поля и проверьте адрес e-mail.",ok:"Спасибо. Мы получили ваш запрос и ответим по e-mail.",wait:"Отправляем…",fail:"Не удалось отправить. Напишите нам: leasing@kaganate.com.",mail:"Сейчас должна открыться ваша почтовая программа. Если нет, напишите на leasing@kaganate.com.",agree:"Поставьте отметку о согласии, чтобы мы могли вам ответить."},
-    kk:{bad:"Барлық жолды толтырып, e-mail мекенжайын тексеріңіз.",ok:"Рақмет. Сұрауыңызды алдық, e-mail арқылы жауап береміз.",wait:"Жіберілуде…",fail:"Жіберілмеді. Бізге жазыңыз: leasing@kaganate.com.",mail:"Қазір пошта бағдарламаңыз ашылуы керек. Ашылмаса, leasing@kaganate.com мекенжайына жазыңыз.",agree:"Жауап бере алуымыз үшін келісім белгісін қойыңыз."}
+    en:{bad:"Please fill in all fields and check your email address.",wait:"Sending…",fail:"That didn't work. Please write to leasing@kaganate.com.",mail:"Your email program should open now. If it doesn't, write to leasing@kaganate.com.",agree:"Please tick the box so that we can answer you."},
+    ru:{bad:"Заполните все поля и проверьте адрес e-mail.",wait:"Отправляем…",fail:"Не удалось отправить. Напишите нам: leasing@kaganate.com.",mail:"Сейчас должна открыться ваша почтовая программа. Если нет, напишите на leasing@kaganate.com.",agree:"Поставьте отметку о согласии, чтобы мы могли вам ответить."},
+    kk:{bad:"Барлық жолды толтырып, e-mail мекенжайын тексеріңіз.",wait:"Жіберілуде…",fail:"Жіберілмеді. Бізге жазыңыз: leasing@kaganate.com.",mail:"Қазір пошта бағдарламаңыз ашылуы керек. Ашылмаса, leasing@kaganate.com мекенжайына жазыңыз.",agree:"Жауап бере алуымыз үшін келісім белгісін қойыңыз."}
   };
   let last=null;
   function say(k,bad){last=[k,bad];m.textContent=k?(T[document.documentElement.lang]||T.en)[k]:"";m.classList.toggle("bad",!!bad)}
   document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>{if(last)say(last[0],last[1])}));
+  const sent=document.getElementById("askSent");
+  function done(mail){
+    document.getElementById("askTo").textContent=mail;
+    f.hidden=true;sent.hidden=false;sent.focus({preventScroll:true});
+    sent.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  }
+  document.getElementById("askAgain").addEventListener("click",()=>{sent.hidden=true;f.hidden=false;el("company").focus()});
   const need=["company","name","email","phone","storage","space","start"];
   const el=n=>f.elements.namedItem(n);
   function good(n){const e=el(n);return e.value.trim()!==""&&e.checkValidity()}
@@ -953,7 +977,7 @@ const FORM_ENDPOINT="https://formspree.io/f/meakdjak";
     say("wait",false);btn.disabled=true;
     try{
       const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({...d,consent:"yes",language:document.documentElement.lang,_subject:subject,_gotcha:el("_gotcha").value})});
-      if(r.ok){f.reset();say("ok",false)}else say("fail",true);
+      if(r.ok){f.reset();say("");done(d.email)}else say("fail",true);
     }catch(e){say("fail",true)}
     btn.disabled=false;
   });
